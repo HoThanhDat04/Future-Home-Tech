@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán bị hủy - TECHTWO</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+    <link rel="stylesheet" href="/styles/pages/order/payment-result.css">
+    <style>
+        .result-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .icon { font-size: 80px; margin-bottom: 20px; }
+        .icon.cancel { color: #dc3545; }
+        h1 { color: #dc3545; margin-bottom: 16px; }
+        p { color: #666; margin-bottom: 24px; line-height: 1.6; }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #2a7ee4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 8px;
+        }
+        .btn:hover { background: #1a6ed4; }
+        .btn-secondary { background: #6c757d; }
+    </style>
+</head>
+<body>
+    <%- include('../../partials/header') %>
+    
+    <main class="result-container">
+        <div class="icon cancel">❌</div>
+        <h1>Thanh toán đã bị hủy</h1>
+        <p><%= message %></p>
+        <p>Đơn hàng của bạn chưa được thanh toán. Bạn có thể thử lại hoặc chọn phương thức thanh toán khác.</p>
+        <a href="/order/cart" class="btn">Quay lại giỏ hàng</a>
+        <a href="/" class="btn btn-secondary">Về trang chủ</a>
+    </main>
+    
+    <%- include('../../partials/footer') %>
+    <script src="/scripts/partials/header.js"></script>
+</body>
+</html>

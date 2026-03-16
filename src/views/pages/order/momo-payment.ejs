@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán MoMo - TECHTWO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a50064 0%, #d82d8b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .momo-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .momo-logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #a50064, #d82d8b);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+        }
+        .momo-title {
+            color: #a50064;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .momo-subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .order-info {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .order-info-row:last-child { border-bottom: none; }
+        .order-info-label { color: #666; font-size: 14px; }
+        .order-info-value { color: #333; font-weight: 600; }
+        .amount-highlight {
+            color: #a50064;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #a50064, #d82d8b);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(165, 0, 100, 0.4);
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .btn-secondary:hover { background: #e0e0e0; }
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+        .loading.show { display: block; }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #a50064;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="momo-container">
+        <!-- Payment Form -->
+        <div id="paymentForm">
+            <div class="momo-logo">M</div>
+            <h1 class="momo-title">Thanh toán MoMo</h1>
+            <p class="momo-subtitle">Giả lập thanh toán - Demo Mode</p>
+            
+            <div class="order-info">
+                <div class="order-info-row">
+                    <span class="order-info-label">Mã đơn hàng</span>
+                    <span class="order-info-value" id="orderId"><%= orderId %></span>
+                </div>
+                <div class="order-info-row">
+                    <span class="order-info-label">Nội dung</span>
+                    <span class="order-info-value" id="orderInfo"><%= orderInfo %></span>
+                </div>
+            </div>
+            
+            <!-- Mã QR MoMo -->
+            <div style="margin: 24px 0; padding: 20px; background: #f8f8f8; border-radius: 12px;">
+                <p style="color: #666; font-size: 14px; margin-bottom: 12px; font-weight: 600;">📱 Quét mã QR để thanh toán</p>
+                <div style="background: white; padding: 16px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <% 
+                    // Format MoMo QR: 2|99|{phone}|{name}|{email}|0|0|{amount}|{note}|{orderId}
+                    // Số điện thoại người nhận (shop): 0901234567
+                    const momoQRData = `2|99|0901234567|TECHTWO Shop|shop@techtwo.vn|0|0|${amount}|Thanh toan don hang ${dbOrderId}|${orderId}`;
+                    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(momoQRData)}`;
+                    %>
+                    <img id="qrCode" 
+                         src="<%= qrUrl %>" 
+                         alt="MoMo QR Code"
+                         style="width: 220px; height: 220px; display: block;">
+                </div>
+                <div style="margin-top: 16px; padding: 12px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196F3;">
+                    <p style="color: #1565C0; font-size: 13px; margin: 0;">
+                        <strong>💡 Hướng dẫn thanh toán:</strong><br>
+                        1. Tải app <strong>MoMo Developer</strong> (test app)<br>
+                        2. Mở app và chọn "Quét mã QR"<br>
+                        3. Quét mã QR trên màn hình<br>
+                        4. Xác nhận thanh toán trong app<br>
+                        5. Đơn hàng tự động cập nhật
+                    </p>
+                </div>
+                <div style="margin-top: 12px; padding: 12px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                    <p style="color: #856404; font-size: 12px; margin: 0;">
+                        ⚠️ <strong>Chế độ Test:</strong> Dùng MoMo Developer App<br>
+                        📱 Download: <a href="https://developers.momo.vn" target="_blank" style="color: #a50064;">developers.momo.vn</a><br>
+                        💰 Số tiền: <strong><%= formatFunction.toCurrency(amount) %></strong>
+                    </p>
+                </div>
+                <p style="color: #999; font-size: 11px; margin-top: 12px; text-align: center;">
+                    Hoặc nhấn nút "Xác nhận thanh toán" bên dưới để giả lập
+                </p>
+            </div>
+            
+            <div class="amount-highlight" id="amount"><%= formatFunction.toCurrency(amount) %></div>
+            
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="cancelPayment()">Hủy</button>
+                <button class="btn btn-primary" onclick="confirmPayment()">Xác nhận thanh toán</button>
+            </div>
+        </div>
+        
+        <!-- Loading -->
+        <div id="loadingState" class="hidden">
+            <div class="momo-logo">M</div>
+            <div class="spinner"></div>
+            <p>Đang xử lý thanh toán...</p>
+        </div>
+        
+        <!-- Success -->
+        <div id="successState" class="hidden">
+            <div class="success-icon">✓</div>
+            <h1 class="momo-title" style="color: #4CAF50;">Thanh toán thành công!</h1>
+            <p class="momo-subtitle">Đơn hàng của bạn đã được xác nhận</p>
+            <p style="margin-top: 20px;">Đang chuyển hướng...</p>
+        </div>
+    </div>
+
+    <script>
+        const dbOrderId = '<%= dbOrderId %>';
+        
+        function confirmPayment() {
+            // Show loading
+            document.getElementById('paymentForm').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            
+            // Giả lập xử lý thanh toán (2 giây)
+            setTimeout(async () => {
+                try {
+                    // Gọi API xác nhận thanh toán
+                    const response = await fetch('/order/momo-confirm', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            orderId: '<%= orderId %>',
+                            dbOrderId: dbOrderId,
+                            amount: <%= amount %>
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.status === 'success') {
+                        // Show success
+                        document.getElementById('loadingState').classList.add('hidden');
+                        document.getElementById('successState').classList.remove('hidden');
+                        
+                        // Redirect sau 2 giây
+                        setTimeout(() => {
+                            window.location.href = '/order/momo-success?orderId=' + dbOrderId;
+                        }, 2000);
+                    } else {
+                        alert('Thanh toán thất bại: ' + result.message);
+                        document.getElementById('loadingState').classList.add('hidden');
+                        document.getElementById('paymentForm').classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra khi xử lý thanh toán');
+                    document.getElementById('loadingState').classList.add('hidden');
+                    document.getElementById('paymentForm').classList.remove('hidden');
+                }
+            }, 2000);
+        }
+        
+        function cancelPayment() {
+            if (confirm('Bạn có chắc muốn hủy thanh toán?')) {
+                window.location.href = '/order/momo-cancel?orderId=' + dbOrderId;
+            }
+        }
+    </script>
+</body>
+</html>

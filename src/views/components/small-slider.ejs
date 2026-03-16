@@ -1,0 +1,40 @@
+<div class="slider-container">
+	<div class="slideshow-container">
+		<% if (productImgs && productImgs.length > 0) { %>
+		<div class="slides">
+			<% productImgs.forEach(product => { %>
+			<img src="/imgs/product_image/<%= product.product_id %>/<%= product.image_name %>" 
+				 alt="<%= product.image_name %>"
+				 onerror="this.onerror=null; this.src='/imgs/nothing-result.png'">
+			<% }) %>
+		</div>
+		<% } else { %>
+		<div class="slides">
+			<img src="/imgs/nothing-result.png" alt="No image available">
+		</div>
+		<% } %>
+		<button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+		<button class="next" onclick="changeSlide(1)">&#10095;</button>
+	</div>
+
+	<div class="slider-counter">
+		<p>1/<%= productImgs && productImgs.length > 0 ? productImgs.length : 1 %></p>
+	</div>
+
+	<div class="thumbnail-container">
+		<% if (productImgs && productImgs.length > 0) { %>
+		<div class="thumbnails">
+			<% productImgs.forEach((product, index) => { %>
+			<img src="/imgs/product_image/<%= product.product_id %>/<%= product.image_name %>" 
+				 alt="<%= product.image_name %>" 
+				 onclick="currentSlide('<%= index + 1 %>')"
+				 onerror="this.onerror=null; this.src='/imgs/nothing-result.png'">
+			<% }) %>
+		</div>
+		<% } else { %>
+		<div class="thumbnails">
+			<img src="/imgs/nothing-result.png" alt="No image" onclick="currentSlide('1')">
+		</div>
+		<% } %>
+	</div>
+</div>

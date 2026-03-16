@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+	<link rel="stylesheet" href="/styles/admin/pages/dashboard_admin.css">
+	<title>TECHTWO.Admin - Quản lý kho</title>
+</head>
+<body>
+	<div class="grid-container">
+		<%- include('../partials/header_admin', {title: 'Quản lý kho'}) %>
+		<%- include('../partials/sidebar_admin') %>
+
+		<main class="main-container">
+			<div class="main-title">
+				<h2>QUẢN LÝ KHO</h2>
+			</div>
+
+			<div class="table-container" style="background: #fff; padding: 20px; border-radius: 10px; margin-top: 20px;">
+				<table style="width: 100%; border-collapse: collapse;">
+					<thead>
+						<tr style="background: #f5f5f5;">
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">ID</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Sản phẩm</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Biến thể</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Tồn kho</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Trạng thái</th>
+						</tr>
+					</thead>
+					<tbody>
+						<% if (inventory && inventory.length > 0) { %>
+							<% inventory.forEach(item => { %>
+							<tr>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= item.product_variant_id %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= item.product_name || 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= item.product_variant_name || 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= item.product_variant_available || 0 %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;">
+									<% 
+										let statusColor = '#28a745';
+										let statusText = 'Còn hàng';
+										if (item.product_variant_available <= 0) {
+											statusColor = '#dc3545';
+											statusText = 'Hết hàng';
+										} else if (item.product_variant_available <= 10) {
+											statusColor = '#ffc107';
+											statusText = 'Sắp hết';
+										}
+									%>
+									<span style="padding: 4px 8px; border-radius: 4px; background: <%= statusColor %>; color: white; font-size: 12px;">
+										<%= statusText %>
+									</span>
+								</td>
+							</tr>
+							<% }) %>
+						<% } else { %>
+							<tr>
+								<td colspan="5" style="padding: 20px; text-align: center; color: #666;">Chưa có dữ liệu kho</td>
+							</tr>
+						<% } %>
+					</tbody>
+				</table>
+			</div>
+		</main>
+	</div>
+	<script src="/scripts/admin/index_admin.js"></script>
+</body>
+</html>

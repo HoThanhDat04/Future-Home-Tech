@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#2a7ee4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="IE104.O12_Nhom2">
+  <meta name="description" content="Hãy đăng ký để trở thành một phần của TECHTWO và hãy để TECHTWO trở thành một phần của bạn.">
+
+  <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+  <link rel="stylesheet" href="/styles/pages/auth/register.css">
+
+  <title>TECHTWO. Đăng ký</title>
+</head>
+
+<body>
+  <%- include('../../partials/header-small', { title: 'Đăng ký' }) %>
+
+  <main class="register_main">
+    <div class="register__box">
+      <div class="register__inner-box">
+        <div class="register__forms-wrap">
+          <form id="form" autocomplete="off" class="register__sign-in-form">
+            <div class="register__logo">
+              <a href="/"><img src="/imgs/logo-blue.png" alt="techtwo"></a>
+              <div class="register__heading">
+                <h1>Chào mừng đến với TECHTWO.</h1>
+                <h4>
+                  Đã có tài khoản?
+                  <a href="/auth/login" class="register__toggle">Đăng nhập ngay</a>
+                </h4>
+              </div>
+            </div>
+
+            <div class="register__actual-form">
+
+              <!-- Họ tên -->
+              <div class="register__input-wrap">
+                <input type="text" id="userName" name="userName" class="register__input-field" required>
+                <label>Họ tên<span class="red-start">*</span></label>
+              </div>
+
+              <!-- Số điện thoại -->
+              <div class="register__input-wrap">
+                <input type="text" id="phoneNumber" name="phoneNumber" class="register__input-field" required>
+                <label>Số điện thoại<span class="red-start">*</span></label>
+              </div>
+
+              <!-- Email -->
+              <div class="register__input-wrap">
+                <input type="email" id="userEmail" name="userEmail" class="register__input-field">
+                <label>Email</label>
+              </div>
+
+              <!-- Ngày sinh -->
+              <div class="register__input-wrap">
+                <input type="date" id="userBirth" name="userBirth" class="register__input-field">
+                <label>Ngày sinh</label>
+              </div>
+
+              <!-- Giới tính -->
+              <div class="register__input-wrap">
+                <select id="userSex" name="userSex" class="register__input-field">
+                  <option value="">-- Chọn giới tính --</option>
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                </select>
+                <label>Giới tính</label>
+              </div>
+
+              <!-- Địa chỉ -->
+              <div class="register__input-wrap">
+                <input type="text" id="userAddress" name="userAddress" class="register__input-field">
+                <label>Địa chỉ</label>
+              </div>
+
+              <!-- Mật khẩu -->
+              <div class="register__input-wrap">
+                <input type="password" id="password" name="password" class="register__input-field" required>
+                <label>Mật khẩu<span class="red-start">*</span></label>
+              </div>
+
+              <!-- Nhập lại mật khẩu -->
+              <div class="register__input-wrap">
+                <input type="password" id="passwordRepeat" name="passwordRepeat" class="register__input-field" required>
+                <label>Nhập lại mật khẩu<span class="red-start">*</span></label>
+              </div>
+
+              <input type="submit" value="Đăng ký" class="register__sign-btn">
+
+              <p class="register__text">
+                Bằng việc đăng ký, người dùng đồng ý với
+                <a href="#">Điều khoản sử dụng</a> và
+                <a href="/privacy-policy">Chính sách bảo mật</a>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Slider -->
+        <div class="register__carousel">
+          <div class="register__images-wrapper">
+            <img src="/imgs/slider/image1.png" class="register__image register__img-1 show" alt="image1">
+            <img src="/imgs/slider/image2.png" class="register__image register__img-2" alt="image2">
+            <img src="/imgs/slider/image3.png" class="register__image register__img-3" alt="image3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../../components/scrollup') %>
+  <%- include('../../partials/footer') %>
+  <%- include('../../partials/app-bar') %>
+
+  <!-- Javascript xử lý đăng ký -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = {
+          userName: document.getElementById("userName").value.trim(),
+          phoneNumber: document.getElementById("phoneNumber").value.trim(),
+          password: document.getElementById("password").value.trim(),
+          passwordRepeat: document.getElementById("passwordRepeat").value.trim(),
+          userEmail: document.getElementById("userEmail").value.trim(),
+          userAddress: document.getElementById("userAddress").value.trim(),
+          userSex: document.getElementById("userSex").value,
+          userBirth: document.getElementById("userBirth").value,
+        };
+
+        if (!formData.userName || !formData.phoneNumber || !formData.password) {
+          alert("⚠️ Vui lòng nhập đầy đủ thông tin bắt buộc!");
+          return;
+        }
+
+        if (formData.password !== formData.passwordRepeat) {
+          alert("⚠️ Mật khẩu nhập lại không khớp!");
+          return;
+        }
+
+        try {
+          const res = await fetch("/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData),
+          });
+
+          const data = await res.json();
+
+          if (data.status === "success") {
+            alert(data.success || "Đăng ký thành công!");
+            window.location.href = "/auth/login";
+          } else {
+            alert(data.error || "Đăng ký thất bại!");
+          }
+        } catch (err) {
+          console.error("❌ Lỗi gửi form đăng ký:", err);
+          alert("Lỗi kết nối tới server. Vui lòng thử lại!");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

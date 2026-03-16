@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác minh email thành công - TECHTWO</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 450px;
+        }
+        .icon { font-size: 80px; margin-bottom: 20px; }
+        h1 { color: #28a745; margin-bottom: 16px; font-size: 24px; }
+        p { color: #666; margin-bottom: 24px; line-height: 1.6; }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #2a7ee4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #1a6ed4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">✅</div>
+        <h1>Xác minh thành công!</h1>
+        <p><%= message %></p>
+        <p>Bạn có thể đăng nhập và sử dụng đầy đủ các tính năng của TECHTWO.</p>
+        <a href="/auth/login" class="btn">Đăng nhập ngay</a>
+    </div>
+</body>
+</html>

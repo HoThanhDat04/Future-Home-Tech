@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#2a7ee4">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="author" content="IE104.O12_Nhom2">
+	<meta name="description" content="Chào mừng bạn đến với TECHTWO - địa chỉ mua sắm trực tuyến hàng đầu về điện máy! Khám phá thế giới công nghệ với sự đa dạng và chất lượng tốt nhất từ máy tính, điện thoại di động đến các sản phẩm gia dụng thông minh. Mua sắm an toàn, thuận tiện và tiết kiệm ngay hôm nay với các ưu đãi độc quyền. TECHTWO - Nơi nâng cao cuộc sống thông qua công nghệ!.">
+	<link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+	<link rel="stylesheet" href="/styles/admin/pages/cate_admin.css">
+
+	<title>TECHTWO.Admin - Danh mục sản phẩm</title>
+</head>
+
+<body>
+	<div class="grid-container">
+
+		<!-- Sidebar -->
+		<%- include('../partials/sidebar_admin') %>
+
+		<!-- Header -->
+		<%- include('../partials/header_admin', title) %>
+
+		<!-- Main -->
+		<main class="main-container">
+
+			<!-- Page Header -->
+			<div class="main-header">
+				<div class="row">
+					<div>
+						<h3 class="main-header__title">Danh mục sản phẩm <span class="main-header__badge"><%= data.totalRow %></span></h3>
+						<div class="export-import">
+							<a class="admin-a text-body" href="#">
+								<span class="material-symbols-rounded"> download </span> Xuất file
+							</a>
+							<a class="admin-a text-body" href="#">
+								<span class="material-symbols-rounded"> upload_file </span> Nhập file
+							</a>
+						</div>
+					</div>
+					<!-- End Col -->
+
+					<div>
+						<a class="admin-a btn-admin btn-primary" href="/admin/categories_admin/add">
+							<span class="material-symbols-rounded"> add </span>
+							<p>Thêm</p>
+						</a>
+					</div>
+					<!-- End Col -->
+				</div>
+				<!-- End Row -->
+
+				<!-- Nav -->
+				<ul class="main__nav main-header__tabs nav" id="pageHeaderTab" role="tablist">
+					<li class="nav__item active">
+						<a class="admin-a nav__link active" href="#">Tất cả (26)</a>
+					</li>
+					<li class="nav__item">
+						<a class="admin-a nav__link" href="#" tabindex="-1">Hiện (10)</a>
+					</li>
+					<li class="admin-a nav__item">
+						<a class="admin-a nav__link" href="#" tabindex="-1">Ẩn (12)</a>
+					</li>
+				</ul>
+				<!-- End Nav -->
+			</div>
+			<!-- End Nav Scroller -->
+			<!-- End Page Header -->
+
+			<div class="main__filter">
+				<div>
+					<div class="filter__btn-group">
+						<a class="admin-a btn-admin btn-outline-danger" href="#">
+							<span class="material-symbols-rounded"> delete_forever </span>
+							<p>Xóa</p>
+						</a>
+						<a class="admin-a btn-admin btn-white" href="#">
+							<span class="material-symbols-rounded"> visibility </span>
+							<p>Hiện</p>
+						</a>
+						<a class="admin-a btn-admin btn-white" href="#">
+							<span class="material-symbols-rounded"> visibility_off </span>
+							<p>Ẩn</p>
+						</a>
+					</div>
+				</div>
+
+				<div class="main__search search">
+					<form>
+						<button type="submit" class="search__button">
+							<span class="material-symbols-rounded"> search </span>
+						</button>
+						<input type="search" class="search__term" name="searchKey" id="search" placeholder="Enter" value="<%= (data.searchKey) ? data.searchKey: '' %>">
+					</form>
+				</div>
+			</div>
+
+			<div class="main__table-display">
+				<table class="main__table-responsive table">
+					<thead>
+						<tr class="table__heading">
+							<th><input type="checkbox" class="checkbox"></th>
+							<th>#ID <span class="material-symbols-rounded"> arrow_drop_down </span>
+							</th>
+							<th>Tên danh mục <span class="material-symbols-rounded"> arrow_drop_down </span>
+							</th>
+							<th>Số sản phẩm <span class="material-symbols-rounded"> arrow_drop_down </span>
+							</th>
+							<th>Doanh thu <span class="material-symbols-rounded"> arrow_drop_down </span>
+							</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+
+					<tbody class="table__user-info">
+						<% if (!data.categories[0]) { %>
+						<tr>
+							<td class="empty" colspan="9">Không có kết quả trả về</td>
+						</tr>
+						<% } else { %>
+						<% data.categories.forEach(function(category) { %>
+						<tr class="employeeDetails" data-id="<%= category.category_id %>">
+							<td><input type="checkbox" class="checkbox" data-id="<%= category.category_id %>"></td>
+							<td> <%= category.category_id ?? 'null' %> </td>
+							<td>
+								<img src="/imgs/categories/<%= category.category_img ?? 'default.png' %>" alt="<%= category.category_name ?? 'null' %>" onerror="this.src='/imgs/nothing-result.png'">
+								<span class="category-name"><%= category.category_name ?? 'null' %></span>
+							</td>
+							<td> <%= category.product_count ?? 0 %> </td>
+							<td> <%= formatFunction.toCurrency(Number(category.revenue || 0)) %></td>
+							<td class="action">
+								<ul class="action__dropdown dropdown">
+									<li>
+										<span class="material-symbols-rounded"> more_vert </span>
+										<ul class="dropdown__list">
+											<li> <a class="admin-a" href="#" onclick="editCategory('<%= category.category_id %>', '<%= category.category_name %>')">Sửa</a> </li>
+											<li> <a class="admin-a" href="#" onclick="toggleCategory('<%= category.category_id %>')">Ẩn/Hiện</a> </li>
+											<li> <a class="admin-a" href="#" onclick="deleteCategory('<%= category.category_id %>')">Xóa</a> </li>
+										</ul>
+									</li>
+								</ul>
+							</td>
+						</tr>
+						<% }) %>
+						<% } %>
+					</tbody>
+				</table>
+				<%- include('../components/pagination', {pagination : data}) %>
+			</div>
+
+		</main>
+
+	</div>
+	<!-- End Main -->
+
+	<!-- Edit Category Modal -->
+	<div id="editCategoryModal" class="modal" style="display: none;">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3>Sửa danh mục</h3>
+				<span class="close" onclick="closeEditModal()">&times;</span>
+			</div>
+			<form id="editCategoryForm" enctype="multipart/form-data">
+				<input type="hidden" id="editCategoryId">
+				<div class="form-group">
+					<label for="editCategoryName">Tên danh mục:</label>
+					<input type="text" id="editCategoryName" name="category_name" required>
+				</div>
+				<div class="form-group">
+					<label for="editCategoryImg">Hình ảnh mới (tùy chọn):</label>
+					<input type="file" id="editCategoryImg" name="category_img" accept="image/*">
+				</div>
+				<div class="form-actions">
+					<button type="button" onclick="closeEditModal()">Hủy</button>
+					<button type="submit">Cập nhật</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Scripts -->
+	<script src="/scripts/admin/cate_admin.js"></script>
+	<script src="/scripts/admin/index_admin.js"></script>
+	
+	<script>
+		// Edit category
+		function editCategory(categoryId, categoryName) {
+			document.getElementById('editCategoryId').value = categoryId;
+			document.getElementById('editCategoryName').value = categoryName;
+			document.getElementById('editCategoryModal').style.display = 'block';
+		}
+		
+		function closeEditModal() {
+			document.getElementById('editCategoryModal').style.display = 'none';
+		}
+		
+		// Handle edit form submit
+		document.getElementById('editCategoryForm').addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const categoryId = document.getElementById('editCategoryId').value;
+			const formData = new FormData(e.target);
+			
+			try {
+				const response = await fetch(`/admin/categories_admin/update/${categoryId}`, {
+					method: 'PUT',
+					body: formData
+				});
+				const result = await response.json();
+				
+				if (result.status === 'success') {
+					alert(result.message);
+					closeEditModal();
+					window.location.reload();
+				} else {
+					alert(result.message || 'Có lỗi xảy ra!');
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				alert('Có lỗi xảy ra khi cập nhật danh mục!');
+			}
+		});
+		
+		// Toggle category display
+		async function toggleCategory(categoryId) {
+			try {
+				const response = await fetch(`/admin/categories_admin/update/${categoryId}`, {
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ category_is_display: 0 })
+				});
+				const result = await response.json();
+				
+				if (result.status === 'success') {
+					alert('Đã thay đổi trạng thái danh mục!');
+					window.location.reload();
+				} else {
+					alert(result.message || 'Có lỗi xảy ra!');
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				alert('Có lỗi xảy ra!');
+			}
+		}
+		
+		// Delete category
+		async function deleteCategory(categoryId) {
+			if (!confirm('Bạn có chắc muốn xóa danh mục này?')) return;
+			
+			try {
+				const response = await fetch(`/admin/categories_admin/delete/${categoryId}`, {
+					method: 'DELETE'
+				});
+				const result = await response.json();
+				
+				if (result.status === 'success') {
+					alert(result.message);
+					window.location.reload();
+				} else {
+					alert(result.message || 'Có lỗi xảy ra!');
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				alert('Có lỗi xảy ra khi xóa danh mục!');
+			}
+		}
+		
+		// Bulk delete
+		document.querySelector('.btn-outline-danger')?.addEventListener('click', async (e) => {
+			e.preventDefault();
+			const checked = document.querySelectorAll('.checkbox:checked[data-id]');
+			if (checked.length === 0) {
+				alert('Vui lòng chọn ít nhất một danh mục!');
+				return;
+			}
+			
+			if (!confirm(`Bạn có chắc muốn xóa ${checked.length} danh mục đã chọn?`)) return;
+			
+			let success = 0;
+			for (const checkbox of checked) {
+				try {
+					const response = await fetch(`/admin/categories_admin/delete/${checkbox.dataset.id}`, { method: 'DELETE' });
+					const result = await response.json();
+					if (result.status === 'success') success++;
+				} catch (error) {
+					console.error('Delete error:', error);
+				}
+			}
+			
+			alert(`Đã xóa ${success}/${checked.length} danh mục!`);
+			window.location.reload();
+		});
+		
+		// Close modal when clicking outside
+		window.onclick = function(event) {
+			const modal = document.getElementById('editCategoryModal');
+			if (event.target === modal) {
+				closeEditModal();
+			}
+		}
+	</script>
+	
+	<style>
+		.modal {
+			position: fixed;
+			z-index: 1000;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0,0,0,0.5);
+		}
+		.modal-content {
+			background-color: #fff;
+			margin: 10% auto;
+			padding: 0;
+			border-radius: 8px;
+			width: 90%;
+			max-width: 450px;
+			box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+		}
+		.modal-header {
+			padding: 15px 20px;
+			border-bottom: 1px solid #eee;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.modal-header h3 { margin: 0; color: #333; }
+		.close {
+			color: #aaa;
+			font-size: 24px;
+			cursor: pointer;
+		}
+		.close:hover { color: #000; }
+		.form-group {
+			padding: 15px 20px;
+		}
+		.form-group label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: 500;
+			color: #333;
+		}
+		.form-group input {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			font-size: 14px;
+		}
+		.form-actions {
+			padding: 15px 20px;
+			border-top: 1px solid #eee;
+			text-align: right;
+		}
+		.form-actions button {
+			padding: 10px 20px;
+			margin-left: 10px;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+		.form-actions button[type="button"] {
+			background: #6c757d;
+			color: white;
+		}
+		.form-actions button[type="submit"] {
+			background: #007bff;
+			color: white;
+		}
+		.form-actions button:hover { opacity: 0.9; }
+	</style>
+
+</body>
+
+</html>

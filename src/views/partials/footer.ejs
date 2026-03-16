@@ -1,0 +1,121 @@
+<footer class="footer">
+	<div class="footer__container">
+		<div class="footer__company-name">
+			<img class="footer__logo" src="/imgs/logo-white.png" alt="logo">
+			<p>Cửa hàng điện máy TECHTWO.</p>
+			<img class="footer__social-media" src="/imgs/set-logo.png" alt="social-media">
+		</div>
+		<div class="footer__company-name--disable">
+			<img class="footer__logo" src="/imgs/logo-white.png" alt="logo">
+			<p>Cửa hàng điện máy TECHTWO.</p>
+			<img class="footer__social-media" src="/imgs/set-logo.png" alt="social-media">
+		</div>
+		<div class="footer__content--column2">
+			<div class="footer__content--column">
+				<div class="footer__content-title">
+					<h3><%= typeof __ === 'function' ? __('footer.aboutUs').toUpperCase() : 'VỀ TECHTWO.' %></h3>
+				</div>
+				<div class="footer__content-main">
+					<a href="/about-us" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.introduction') : 'Giới thiệu về TECHTWO.' %></a>
+					<a href="#" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.terms') : 'Điều khoản chung' %></a>
+					<a href="/privacy-policy" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.privacy') : 'Chính sách bảo mật' %></a>
+				</div>
+			</div>
+			<div class="footer__help-content--column">
+				<div class="footer__content-title">
+					<h3><%= typeof __ === 'function' ? __('footer.support').toUpperCase() : 'HỖ TRỢ' %></h3>
+				</div>
+				<div class="footer__content-main">
+					<a href="#" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.helpCenter') : 'Trung tâm trợ giúp' %></a>
+					<a href="#" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.warranty') : 'Chính sách bảo hành' %></a>
+					<a href="#" class="footer__listtext"><%= typeof __ === 'function' ? __('footer.returnPolicy') : 'Chính sách trả hàng & hoàn tiền' %></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer__contact-content--column">
+			<div class="footer__content-title">
+				<h3><%= typeof __ === 'function' ? __('footer.contact').toUpperCase() : 'LIÊN HỆ' %></h3>
+			</div>
+			<div class="footer__content-main">
+				<div class="footer__content-item">
+					<span class="material-symbols-outlined">location_on</span>
+					<a href="https://maps.app.goo.gl/GbwxfoKVzvYoN1hn9" target="_blank" class="footer__listtext">Linh Trung, Thủ Đức, Hồ Chí Minh</a>
+				</div>
+				<div class="footer__content-item">
+					<span class="material-symbols-outlined">call</span>
+					<span class="footer__listtext phone">1900 123 789</span>
+				</div>
+				<div class="footer__content-item">
+					<span class="material-symbols-outlined">mail</span>
+					<a href="mailto:techtwo.customercare@gmail.com" class="footer__listtext">techtwo.customercare@gmail.com</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="footer--bottom">
+		<div class="footer__container--bottom">
+			<p> 2023 - <%= typeof __ === 'function' ? __('footer.copyright') : 'Bản quyền thuộc Công ty TECHTWO' %></p>
+		</div>
+	</div>
+</footer>
+
+<!-- Tawk.to Live Chat Widget -->
+<!--
+	HƯỚNG DẪN CẤU HÌNH TAWK.TO:
+	1. Đăng ký tài khoản tại https://www.tawk.to/
+	2. Tạo Property mới cho website TECHTWO
+	3. Lấy Widget Code từ Dashboard > Administration > Channels > Chat Widget
+	4. Thay thế YOUR_PROPERTY_ID và YOUR_WIDGET_ID bên dưới bằng ID thực tế
+	5. Cấu hình Welcome Message trong Dashboard > Administration > Chat Widget > Appearance
+-->
+<script type="text/javascript">
+var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+
+// Tawk.to Configuration
+Tawk_API.customStyle = {
+	visibility: {
+		desktop: {
+			position: 'br', // bottom-right
+			xOffset: 20,
+			yOffset: 20
+		},
+		mobile: {
+			position: 'br',
+			xOffset: 10,
+			yOffset: 10
+		}
+	}
+};
+
+// Auto-set visitor info if logged in
+Tawk_API.onLoad = function() {
+	// Check if user is logged in (you can customize this based on your auth system)
+	const userInfo = document.querySelector('[data-user-email]');
+	if (userInfo) {
+		Tawk_API.setAttributes({
+			'name': userInfo.dataset.userName || 'Khách hàng',
+			'email': userInfo.dataset.userEmail || ''
+		}, function(error) {
+			if (error) console.log('Tawk.to setAttributes error:', error);
+		});
+	}
+};
+
+// Welcome message trigger
+Tawk_API.onChatStarted = function() {
+	console.log('Chat started with TECHTWO support');
+};
+
+(function() {
+	var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+	s1.async = true;
+	// IMPORTANT: Replace YOUR_PROPERTY_ID and YOUR_WIDGET_ID with actual Tawk.to IDs
+	// Example: https://embed.tawk.to/1234567890abcdef/default
+	s1.src = 'https://embed.tawk.to/YOUR_PROPERTY_ID/YOUR_WIDGET_ID';
+	s1.charset = 'UTF-8';
+	s1.setAttribute('crossorigin', '*');
+	s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
+<!-- End Tawk.to Widget -->

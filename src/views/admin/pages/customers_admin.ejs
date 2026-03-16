@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+	<link rel="stylesheet" href="/styles/admin/pages/dashboard_admin.css">
+	<title>TECHTWO.Admin - Quản lý khách hàng</title>
+</head>
+<body>
+	<div class="grid-container">
+		<%- include('../partials/header_admin', {title: 'Quản lý khách hàng'}) %>
+		<%- include('../partials/sidebar_admin') %>
+
+		<main class="main-container">
+			<div class="main-title">
+				<h2>QUẢN LÝ KHÁCH HÀNG</h2>
+			</div>
+
+			<div class="table-container" style="background: #fff; padding: 20px; border-radius: 10px; margin-top: 20px;">
+				<table style="width: 100%; border-collapse: collapse;">
+					<thead>
+						<tr style="background: #f5f5f5;">
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">ID</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Tên khách hàng</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Email</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Số điện thoại</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Ngày đăng ký</th>
+							<th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Trạng thái</th>
+						</tr>
+					</thead>
+					<tbody>
+						<% if (customers && customers.length > 0) { %>
+							<% customers.forEach(customer => { %>
+							<tr>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= customer.customer_id %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= customer.user_name || 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= customer.user_email || 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= customer.user_phone || 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;"><%= customer.user_register_date ? new Date(customer.user_register_date).toLocaleDateString('vi-VN') : 'N/A' %></td>
+								<td style="padding: 12px; border-bottom: 1px solid #eee;">
+									<span style="padding: 4px 8px; border-radius: 4px; background: <%= customer.user_active ? '#28a745' : '#dc3545' %>; color: white; font-size: 12px;">
+										<%= customer.user_active ? 'Hoạt động' : 'Khóa' %>
+									</span>
+								</td>
+							</tr>
+							<% }) %>
+						<% } else { %>
+							<tr>
+								<td colspan="6" style="padding: 20px; text-align: center; color: #666;">Chưa có khách hàng nào</td>
+							</tr>
+						<% } %>
+					</tbody>
+				</table>
+			</div>
+		</main>
+	</div>
+	<script src="/scripts/admin/index_admin.js"></script>
+</body>
+</html>

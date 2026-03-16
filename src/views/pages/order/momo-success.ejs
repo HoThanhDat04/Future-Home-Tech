@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+    <link rel="stylesheet" href="/styles/pages/order/information.css">
+    <title>Thanh toán MoMo thành công - TECHTWO</title>
+    <style>
+        .success-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 50px;
+            color: white;
+        }
+        .success-title {
+            color: #4CAF50;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .success-message {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .order-details h3 {
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        .detail-label { color: #666; }
+        .detail-value { color: #333; font-weight: 600; }
+        .momo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #a50064, #d82d8b);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #2a7ee4;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1a6ed4;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../../partials/header', { header: header, user: user }) %>
+    
+    <main class="order-container">
+        <div class="success-container">
+            <div class="success-icon">✓</div>
+            <div class="momo-badge">
+                <span style="font-weight: bold;">M</span> Thanh toán qua MoMo
+            </div>
+            <h1 class="success-title">Thanh toán thành công!</h1>
+            <p class="success-message">Cảm ơn bạn đã mua hàng tại TECHTWO. Đơn hàng của bạn đang được xử lý.</p>
+            
+            <div class="order-details">
+                <h3>Thông tin đơn hàng</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Mã đơn hàng:</span>
+                    <span class="detail-value">#<%= orderId %></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phương thức:</span>
+                    <span class="detail-value">Ví MoMo</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Trạng thái:</span>
+                    <span class="detail-value" style="color: #4CAF50;">Đã thanh toán</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Thời gian:</span>
+                    <span class="detail-value"><%= new Date().toLocaleString('vi-VN') %></span>
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <a href="/account/purchase" class="btn btn-secondary">Xem đơn hàng</a>
+                <a href="/" class="btn btn-primary">Tiếp tục mua sắm</a>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../../partials/footer') %>
+    <script src="/scripts/partials/header.js"></script>
+</body>
+</html>

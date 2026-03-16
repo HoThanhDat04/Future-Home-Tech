@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+    <link rel="stylesheet" href="/styles/pages/order/information.css">
+    <title>Thanh toán bị hủy - TECHTWO</title>
+    <style>
+        .cancel-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .cancel-icon {
+            width: 100px;
+            height: 100px;
+            background: #ff9800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 50px;
+            color: white;
+        }
+        .cancel-title {
+            color: #ff9800;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .cancel-message {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #2a7ee4;
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../../partials/header', { header: header, user: user }) %>
+    
+    <main class="order-container">
+        <div class="cancel-container">
+            <div class="cancel-icon">✕</div>
+            <h1 class="cancel-title">Thanh toán đã bị hủy</h1>
+            <p class="cancel-message">Đơn hàng của bạn chưa được thanh toán. Bạn có thể thử lại hoặc chọn phương thức thanh toán khác.</p>
+            
+            <div class="btn-group">
+                <a href="/order/cart" class="btn btn-secondary">Quay lại giỏ hàng</a>
+                <a href="/" class="btn btn-primary">Tiếp tục mua sắm</a>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../../partials/footer') %>
+    <script src="/scripts/partials/header.js"></script>
+</body>
+</html>

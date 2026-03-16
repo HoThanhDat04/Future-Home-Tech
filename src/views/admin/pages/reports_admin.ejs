@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+	<link rel="stylesheet" href="/styles/admin/pages/dashboard_admin.css">
+	<title>TECHTWO.Admin - Báo cáo thống kê</title>
+</head>
+<body>
+	<div class="grid-container">
+		<%- include('../partials/header_admin', {title: 'Báo cáo thống kê'}) %>
+		<%- include('../partials/sidebar_admin') %>
+
+		<main class="main-container">
+			<div class="main-title">
+				<h2>BÁO CÁO THỐNG KÊ</h2>
+			</div>
+
+			<div class="main-cards">
+				<div class="card">
+					<span class="card__icon material-symbols-rounded">monetization_on</span>
+					<div class="card-inner">
+						<h4>Tổng doanh thu</h4>
+						<h1><%= totalRevenue %> VNĐ</h1>
+					</div>
+				</div>
+
+				<div class="card">
+					<span class="card__icon material-symbols-rounded">shopping_cart</span>
+					<div class="card-inner">
+						<h4>Tổng đơn hàng</h4>
+						<h1><%= totalOrders %></h1>
+					</div>
+				</div>
+
+				<div class="card">
+					<span class="card__icon material-symbols-rounded">check_circle</span>
+					<div class="card-inner">
+						<h4>Đơn hoàn thành</h4>
+						<h1><%= completedOrders %></h1>
+					</div>
+				</div>
+
+				<div class="card">
+					<span class="card__icon material-symbols-rounded">cancel</span>
+					<div class="card-inner">
+						<h4>Đơn hủy</h4>
+						<h1><%= cancelledOrders %></h1>
+					</div>
+				</div>
+			</div>
+
+			<div class="charts-card" style="margin-top: 20px;">
+				<h2 class="chart-title">Thống kê chi tiết</h2>
+				<p style="padding: 20px; color: #666;">Xem thống kê chi tiết tại trang Dashboard với bộ lọc theo thời gian.</p>
+				<a href="/admin/dashboard" style="display: inline-block; margin: 0 20px 20px; padding: 10px 20px; background: #2a7ee4; color: white; text-decoration: none; border-radius: 5px;">
+					Đi đến Dashboard
+				</a>
+			</div>
+		</main>
+	</div>
+	<script src="/scripts/admin/index_admin.js"></script>
+</body>
+</html>

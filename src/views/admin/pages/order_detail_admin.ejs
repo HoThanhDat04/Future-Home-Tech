@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - TECHTWO Admin</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="/styles/Admin/pages/orders_admin.css">
+    <style>
+        .order-detail-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .order-info-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .order-info-section h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #2a7ee4;
+            padding-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            color: #333;
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .products-table th,
+        .products-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .products-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2a7ee4;
+        }
+        .status-update {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status-select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .btn-update {
+            padding: 10px 20px;
+            background: #2a7ee4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-update:hover {
+            background: #1e5bb8;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .btn-back:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <%- include('../partials/sidebar_admin') %>
+        
+        <main class="admin-main">
+            <%- include('../partials/header_admin') %>
+            
+            <div class="order-detail-container">
+                <a href="/admin/orders" class="btn-back">← Quay lại danh sách</a>
+                
+                <h1><%= title %> #<%= order.order_id %></h1>
+                
+                <!-- Thông tin khách hàng -->
+                <div class="order-info-section">
+                    <h2>Thông tin khách hàng</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Tên khách hàng:</span>
+                            <span class="info-value"><%= order.order_name %></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Số điện thoại:</span>
+                            <span class="info-value"><%= order.order_phone %></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value"><%= order.customer_email || 'Không có' %></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Địa chỉ giao hàng:</span>
+                            <span class="info-value"><%= order.order_delivery_address %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thông tin đơn hàng -->
+                <div class="order-info-section">
+                    <h2>Thông tin đơn hàng</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Ngày đặt:</span>
+                            <span class="info-value"><%= formatFunction.toDDMMYYYY(new Date(order.order_date)) %></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Trạng thái:</span>
+                            <span class="info-value">
+                                <% 
+                                let statusClass = 'status-pending';
+                                if (order.order_status === 'Đã xác nhận') statusClass = 'status-confirmed';
+                                else if (order.order_status === 'Đang giao hàng') statusClass = 'status-shipping';
+                                else if (order.order_status === 'Hoàn thành') statusClass = 'status-completed';
+                                else if (order.order_status === 'Đã hủy') statusClass = 'status-cancelled';
+                                %>
+                                <span class="status-badge <%= statusClass %>"><%= order.order_status %></span>
+                            </span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phương thức thanh toán:</span>
+                            <span class="info-value"><%= order.paying_method_id === 5 ? 'COD' : 'MoMo' %></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Ghi chú:</span>
+                            <span class="info-value"><%= order.order_note || 'Không có' %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chi tiết sản phẩm -->
+                <div class="order-info-section">
+                    <h2>Chi tiết sản phẩm</h2>
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Phân loại</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (order.details && order.details.length > 0) { %>
+                                <% order.details.forEach(detail => { %>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <img src="/imgs/product_image/<%= detail.product_id %>/<%= detail.product_avt_img || 'default.png' %>" 
+                                                 alt="<%= detail.product_name %>" 
+                                                 class="product-img"
+                                                 onerror="this.onerror=null; this.src='/imgs/nothing-result.png'">
+                                            <span><%= detail.product_name %></span>
+                                        </div>
+                                    </td>
+                                    <td><%= detail.product_variant_name %></td>
+                                    <td><%= formatFunction.toCurrency(detail.order_detail_price) %></td>
+                                    <td><%= detail.order_detail_quantity %></td>
+                                    <td><%= formatFunction.toCurrency(detail.order_detail_price * detail.order_detail_quantity) %></td>
+                                </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr><td colspan="5" style="text-align: center;">Không có sản phẩm</td></tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                    
+                    <div class="total-section">
+                        <div>Tổng cộng: <span class="total-amount"><%= formatFunction.toCurrency(order.order_total_price) %></span></div>
+                    </div>
+                </div>
+                
+                <!-- Cập nhật trạng thái -->
+                <div class="status-update">
+                    <h2>Cập nhật trạng thái</h2>
+                    <form onsubmit="updateOrderStatus(event, <%= order.order_id %>)">
+                        <select id="newStatus" class="status-select" required>
+                            <option value="">-- Chọn trạng thái --</option>
+                            <% statusOptions.forEach(status => { %>
+                            <option value="<%= status %>" <%= order.order_status === status ? 'selected' : '' %>><%= status %></option>
+                            <% }) %>
+                        </select>
+                        <button type="submit" class="btn-update">Cập nhật</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Sidebar toggle
+        const menuButton = document.getElementById('menuButton');
+        const sidebar = document.getElementById('admin-sidebar');
+        const closeSidebar = document.getElementById('close-sidebar');
+        
+        if (menuButton) {
+            menuButton.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+        
+        if (closeSidebar) {
+            closeSidebar.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        }
+        
+        // Update order status
+        function updateOrderStatus(event, orderId) {
+            event.preventDefault();
+            const newStatus = document.getElementById('newStatus').value;
+            
+            if (!newStatus) {
+                alert('Vui lòng chọn trạng thái!');
+                return;
+            }
+            
+            if (!confirm(`Xác nhận cập nhật trạng thái thành "${newStatus}"?`)) {
+                return;
+            }
+            
+            fetch(`/admin/orders/${orderId}/status`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Cập nhật thành công!');
+                    location.reload();
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi cập nhật!');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#2a7ee4">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="author" content="IE104.O12_Nhom2">
+	<meta name="description" content="Thông tin khách hàng và đơn hàng luôn được bảo vệ bởi TECHTWO.">
+
+	<link rel="shortcut icon" type="image/x-icon" href="/imgs/ico-logo-blue.png">
+	<link rel="stylesheet" href="/styles/pages/order/information.css">
+
+	<title>TECHTWO. Điền thông tin đặt hàng</title>
+</head>
+
+<body>
+	<%- include('../../partials/header', { header: header, user: user }) %>
+	<%- include('../../partials/breadcrumb', { breadcrumbs : [{ text : 'Đặt hàng', link : '' }, { text : 'Điền thông tin đặt hàng', link : '' }] }) %>
+
+	<main class="order-container">
+		<section class="order-product">
+			<div class="order-product__title mobile-hidden">
+				<h4 class="order-product__col-big">Sản phẩm</h4>
+				<h4 class="order-product__col">Số lượng</h4>
+				<h4 class="order-product__col">Số tiền</h4>
+			</div>
+			<div class="order-product__content"></div>
+		</section>
+
+		<form onsubmit="submitOrderForm(event)" id="order-form">
+			<section class="order-detail">
+				<div class="order-detail__customer">
+					<h2>Thông tin người nhận hàng</h2>
+					<div>
+						<div class="order-detail__input">
+							<input name="buyerName" value="<%= user && user.user ? user.user.user_name || '' : '' %>" onchange="validateName(event)" type="text" placeholder="Họ và tên" required>
+							<p class="error"></p>
+						</div>
+						<div class="order-detail__input">
+							<input name="buyerPhone" value="<%= user && user.user ? user.user.user_phone || '' : '' %>" onchange="validatePhoneNumber(event)" type="text" placeholder="Số điện thoại" required>
+							<p class="error"></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="order-detail__location location">
+					<h2>Địa chỉ nhận hàng</h2>
+					<div class="location__input-group">
+						<input name="province" onchange="changeProvince(event)" class="location__select" type="text" list="province" placeholder="Tỉnh/Thành phố" required>
+						<datalist id="province">
+							<option value="Hồ Chí Minh"></option>
+							<option value="Vũng Tàu"></option>
+						</datalist>
+
+						<input name="district" onchange="changeDistrict(event)" class="location__select" type="text" list="district" placeholder="Quận/huyện" required>
+						<datalist id="district"> </datalist>
+						<input name="ward" class="location__select" type="text" list="ward" placeholder="Phường/xã" required>
+						<datalist id="ward"> </datalist>
+						<input name="address" type="text" placeholder="Địa chỉ" required>
+					</div>
+				</div>
+
+				<div class="order-detail__note note">
+					<h2>Yêu cầu kèm theo</h2>
+					<textarea class="note__text-area" name="note" placeholder="Hãy nhập yêu cầu kèm theo (tùy chọn)..."></textarea>
+				</div>
+
+				<div class="order-detail__discount discount">
+					<h2>Mã giảm giá</h2>
+					<div class="discount__input-group">
+						<select id="discountCodeSelect" class="discount-select">
+							<option value="">-- Chọn mã giảm giá --</option>
+						</select>
+						<button type="button" class="btn-apply-discount" onclick="applyDiscountCode()">Áp dụng</button>
+					</div>
+					<p class="discount__message"></p>
+					<input type="hidden" id="appliedDiscountCode" name="discount_code" value="">
+					<input type="hidden" id="discountAmount" name="discount_amount" value="0">
+				</div>
+
+				<div class="order-detail__pay-method pay-method">
+					<h2>Phương thức thanh toán</h2>
+					<div class="pay-method__choose">
+						<div>
+							<input type="radio" id="radio1" name="pay-method" value="1" required>
+							<label for="radio1">💰 Thanh toán qua MOMO (Quét mã QR)</label>
+						</div>
+						<div>
+							<input type="radio" id="radio2" name="pay-method" value="5" checked required>
+							<label for="radio2">💵 Thanh toán khi nhận hàng (COD)</label>
+						</div>
+					</div>
+				</div>
+			</section>
+		</form>
+
+		<section class="order-pay">
+			<div class="order-pay__price">
+				<div class="order-pay__price-container">
+					<div><del class="order-pay__total-del"></del></div>
+					<div class="order-pay__discount-row" style="display: none;">
+						<span>Giảm giá:</span>
+						<span class="order-pay__discount-amount">0đ</span>
+					</div>
+					<div>
+						<p class="order-pay__total"></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="order-pay__submit">
+				<p>Nhấn "Đặt hàng" đồng nghĩa với việc bạn đồng ý tuân theo
+					<br><a href="/privacy-policy">Điều khoản đặt hàng của TECHTWO.</a>
+				</p>
+				<button id="order-form-submit" type="submit" form="order-form">Đặt hàng</button>
+			</div>
+		</section>
+	</main>
+
+	<%- include('../../components/scrollup') %>
+	<%- include('../../partials/footer') %>
+	<%- include('../../partials/app-bar') %>
+
+	<script src="/scripts/components/scrollup.js"></script>
+	<script src="/scripts/pages/order/information.js"></script>
+	<script src="/scripts/partials/header.js"></script>
+
+	<style>
+		.order-detail__discount {
+			margin-top: 20px;
+		}
+		.discount__input-group {
+			display: flex;
+			gap: 10px;
+			margin-top: 10px;
+		}
+		.discount__input-group input,
+		.discount__input-group select {
+			flex: 1;
+			padding: 12px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			font-size: 14px;
+		}
+		.discount-select {
+			background: white;
+			cursor: pointer;
+		}
+		.btn-apply-discount {
+			padding: 12px 24px;
+			background: #2a7ee4;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+		.btn-apply-discount:hover {
+			background: #1e5bb8;
+		}
+		.btn-apply-discount:disabled {
+			background: #ccc;
+			cursor: not-allowed;
+		}
+		.discount__message {
+			margin-top: 8px;
+			font-size: 14px;
+			min-height: 20px;
+		}
+		.discount__message.success {
+			color: #28a745;
+		}
+		.discount__message.error {
+			color: #dc3545;
+		}
+		.order-pay__discount-row {
+			display: flex;
+			justify-content: space-between;
+			padding: 10px 0;
+			color: #28a745;
+			font-weight: 600;
+		}
+	</style>
+
+</body>
+
+</html>
